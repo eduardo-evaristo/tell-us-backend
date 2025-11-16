@@ -6,6 +6,7 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from 'src/users/users.service';
 
 function extractFromCookie(req: Request): any {
+  console.log(req.cookies);
   return req?.cookies?.access_token || null;
 }
 

@@ -34,9 +34,11 @@ export class AuthController {
     );
 
     return res
-      .cookie('token', accessToken, {
+      .cookie('access_token', accessToken, {
         maxAge: 1000000,
         httpOnly: true,
+        secure: false,
+        sameSite: 'lax',
       })
       .sendStatus(HttpStatus.OK);
   }
